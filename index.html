@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827"><title>My Internet Home</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wallpaper-overlay"></div>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">⌂</span><span>My Internet Home</span></div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="home">⌂ <span>Home</span></button>
+      <button class="nav-item" data-page="search">⌕ <span>Internet Search</span></button>
+      <button class="nav-item" data-page="history">◷ <span>Search History</span></button>
+      <button class="nav-item" data-page="calendar">▦ <span>Calendar & Reminders</span></button>
+      <button class="nav-item" data-page="profile">♙ <span>My Profile</span></button>
+      <button class="nav-item" data-page="people">♧ <span>People I Know</span></button>
+      <button class="nav-item" data-page="assistant">✧ <span>Memory Assistant</span></button>
+      <button class="nav-item" data-page="lab">⌘ <span>Experiment Room</span></button>
+      <button class="nav-item" data-page="game">▣ <span>2048 Game</span></button>
+      <button class="nav-item" data-page="music">♫ <span>Music Library</span></button>
+      <button class="nav-item" data-page="settings">⚙ <span>Settings</span></button>
+    </nav>
+    <div class="sidebar-foot">Your personal space · Local-first</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="mobileMenu" class="icon-btn" aria-label="Open menu">☰</button>
+      <div><div class="eyebrow" id="headerDate">YOUR PERSONAL SPACE</div><h1 id="pageTitle">Home</h1></div>
+      <div class="top-actions"><span class="privacy-pill">● Stored on this device</span></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="hero panel">
+        <div class="hero-copy"><p class="eyebrow">WELCOME HOME</p><h2 id="greeting">Hello!</h2><p>Your personal corner of the internet.</p>
+          <form id="homeSearch" class="searchbar"><span>⌕</span><input id="homeQuery" placeholder="Search the web or enter a website…" autocomplete="off"><button>Search</button></form>
+        </div>
+        <div class="clock-card"><div class="clock" id="clock">--:--:--</div><div id="dateLine">Loading date…</div><div class="timezone" id="tzLine">Detecting time zone…</div></div>
+      </div>
+      <div class="grid two">
+        <div class="panel section-card"><div class="section-head"><h3>Time & Location</h3><button class="text-btn" id="refreshLocation">Refresh location</button></div>
+          <div class="location-grid"><div><small>TIME ZONE</small><b id="tzName">—</b></div><div><small>UTC OFFSET</small><b id="utcOffset">—</b></div><div><small>LOCATION</small><b id="placeName">Not shared</b></div><div><small>LATITUDE</small><b id="latitude">—</b></div><div><small>LONGITUDE</small><b id="longitude">—</b></div></div>
+          <p class="muted tiny">Location is optional and is requested only when you press Refresh location. Approximate place names need a reverse-geocoding service; coordinates are shown directly.</p>
+        </div>
+        <div class="panel section-card"><div class="section-head"><h3>Upcoming</h3><button class="text-btn" data-goto="calendar">Open calendar →</button></div><div id="upcomingList" class="stack muted">No upcoming events yet.</div></div>
+      </div>
+      <div class="grid two">
+        <div class="panel section-card"><div class="section-head"><h3>Quick links</h3><button class="text-btn" data-goto="settings">Manage</button></div><div class="quick-links">
+          <a href="https://www.google.com" target="_blank" rel="noopener">Google ↗</a><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia ↗</a><a href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
+        </div></div>
+        <div class="panel section-card"><div class="section-head"><h3>Recently visited</h3><button class="text-btn" data-goto="history">See all →</button></div><div id="recentList" class="stack muted">Your searches and tracked links will appear here.</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-search">
+      <div class="panel section-card"><h2>Search the internet</h2><p class="muted">Search opens results in a new tab. Searches are saved here. Add website URLs you visit to keep a personal history.</p>
+        <form id="webSearch" class="searchbar"><span>⌕</span><input id="webQuery" placeholder="Search Google…" required><button>Search Google</button></form>
+        <form id="addVisit" class="inline-form"><input id="visitUrl" placeholder="Paste a website URL to save it in history"><button class="secondary">Save website</button></form>
+      </div>
+      <div class="panel section-card"><h3>Saved websites</h3><div id="savedSites" class="stack muted">No websites saved yet.</div></div>
+    </section>
+
+    <section class="page" id="page-history">
+      <div class="panel section-card"><div class="section-head"><div><h2>Search history</h2><p class="muted">The latest 100 searches and website entries saved through this website.</p></div><button class="danger-btn" id="clearHistory">Clear history</button></div><div id="historyList" class="stack">No history yet.</div></div>
+    </section>
+
+    <section class="page" id="page-calendar">
+      <div class="panel section-card"><div class="section-head"><div><h2>Calendar & reminders</h2><p class="muted">Add events, birthdays and tasks. Keep this page open for local scheduled alerts.</p></div><button id="enableNotifications">Enable notifications</button></div>
+        <form id="eventForm" class="form-grid">
+          <label>Event title<input id="eventTitle" required placeholder="e.g. Dentist appointment"></label>
+          <label>Date and time<input id="eventDate" type="datetime-local" required></label>
+          <label>Remind me<select id="eventLead"><option value="0">At event time</option><option value="5">5 minutes before</option><option value="30" selected>30 minutes before</option><option value="1440">1 day before</option><option value="10080">1 week before</option></select></label>
+          <label>Repeat<select id="eventRepeat"><option value="none">Does not repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label>
+          <label class="wide">Notes<input id="eventNotes" placeholder="Optional details"></label>
+          <button class="wide">Add event</button>
+        </form>
+        <div class="section-head calendar-heading"><h3>Your agenda</h3><span class="muted tiny" id="calendarMonth"></span></div><div id="eventList" class="stack">No events added yet.</div>
+      </div>
+      <div class="panel section-card"><h3>Notification status</h3><p id="notificationStatus" class="muted">Notification permission has not been requested.</p><p class="tiny muted">Browser notifications require HTTPS (GitHub Pages provides HTTPS) and your permission. Notifications are checked while this app is open. Delivery while the browser is fully closed needs a separate Web Push server.</p></div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <div class="panel section-card"><h2>My profile</h2><p class="muted">Only fill in information you want this browser to remember.</p>
+        <form id="profileForm" class="form-grid">
+          <label>Full name<input id="myName" placeholder="Your name"></label><label>Nickname<input id="myNickname" placeholder="What should the site call you?"></label>
+          <label>Birthdate<input id="myBirthday" type="date"></label><label>Email<input id="myEmail" type="email" placeholder="you@example.com"></label>
+          <label>Phone<input id="myPhone" type="tel"></label><label>Interests<input id="myInterests" placeholder="Music, coding, travel…"></label>
+          <label class="wide">Notes<textarea id="myNotes" rows="3"></textarea></label><button class="wide">Save profile</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page" id="page-people">
+      <div class="panel section-card"><h2>People I know</h2><p class="muted">Save contact details only with the person's permission. Avoid storing sensitive information.</p>
+        <form id="personForm" class="form-grid">
+          <label>Name<input id="personName" required></label><label>Relationship<input id="personRelation" placeholder="Friend, family, teacher…"></label>
+          <label>Birthday<input id="personBirthday" type="date"></label><label>Phone<input id="personPhone" type="tel"></label>
+          <label>Email<input id="personEmail" type="email"></label><label>Interests<input id="personInterests"></label>
+          <label class="wide">Notes<textarea id="personNotes" rows="2"></textarea></label><button class="wide">Add person</button>
+        </form>
+      </div><div class="panel section-card"><h3>Saved people</h3><div id="peopleList" class="stack">No contacts saved yet.</div></div>
+    </section>
+
+    <section class="page" id="page-assistant">
+      <div class="panel section-card"><h2>Memory assistant</h2><p class="muted">Ask about information you saved in your profile, contacts, events and website history. This basic assistant searches local data; it is not an online AI model.</p>
+        <form id="askForm" class="searchbar"><span>✧</span><input id="askInput" placeholder="e.g. When is Alex's birthday?"><button>Ask</button></form><div id="answerBox" class="answer-box muted">Your answer will appear here.</div>
+        <div class="suggestions"><button class="chip" data-question="Who has a birthday soon?">Birthdays soon</button><button class="chip" data-question="What events are coming up?">Upcoming events</button><button class="chip" data-question="What websites did I save recently?">Recent websites</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-lab">
+      <div class="panel section-card"><div class="section-head"><div><h2>Experiment Room</h2><p class="muted">Run small browser experiments. Code runs separately from your personal data.</p></div><div class="button-row"><button class="secondary" id="saveCode">Save</button><button id="runCode">▶ Run</button></div></div>
+        <div class="lab-toolbar"><label>Language <select id="codeLanguage"><option value="javascript">JavaScript</option><option value="html">HTML / CSS</option><option value="python">Python (Pyodide)</option></select></label><label>Experiment name <input id="codeName" value="My first experiment"></label></div>
+        <textarea id="codeEditor" class="code-editor" spellcheck="false">// Welcome to your Experiment Room
+const message = "Hello from My Internet Home!";
+console.log(message);</textarea>
+        <div class="section-head output-head"><h3>Output / Preview</h3><button class="text-btn" id="clearOutput">Clear output</button></div><pre id="codeOutput" class="console">Ready when you are.</pre><iframe id="htmlPreview" title="Experiment preview" sandbox="allow-scripts" hidden></iframe>
+        <p class="tiny muted">JavaScript runs in a sandboxed frame. HTML preview is sandboxed. Python uses Pyodide from a CDN and needs an internet connection the first time. Do not run code you do not trust.</p>
+        <div class="section-head"><h3>Saved experiments</h3></div><div id="experimentsList" class="stack muted">No saved experiments yet.</div>
+      </div>
+    </section>
+
+    <section class="page" id="page-game">
+      <div class="panel section-card game-panel"><div class="section-head"><div><h2>2048</h2><p class="muted">Combine matching tiles to make 2048. Use arrow keys, WASD or the buttons.</p></div><div class="score-card">SCORE <b id="score">0</b></div></div>
+        <div class="game-controls"><button id="newGame" class="secondary">New game</button><span id="gameMessage" class="muted">Join the numbers!</span></div>
+        <div id="board" class="board" aria-label="2048 game board"></div>
+        <div class="game-arrows"><button data-move="up">↑</button><div><button data-move="left">←</button><button data-move="down">↓</button><button data-move="right">→</button></div></div>
+        <p class="tiny muted">Game progress is not saved; it uses virtually no storage.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-music">
+      <div class="panel section-card">
+        <div class="section-head"><div><h2>Music Library</h2><p class="muted">Upload audio files you own or are allowed to use, then create your personal listening queue.</p></div><span class="privacy-pill">● Stored in this browser</span></div>
+        <div class="music-player panel">
+          <div class="music-now"><div class="music-art">♫</div><div><small class="eyebrow">NOW PLAYING</small><strong id="musicNowTitle">Nothing playing</strong><div id="musicNowArtist" class="muted tiny">Choose a song from your library</div></div></div>
+          <audio id="musicAudio" controls preload="metadata"></audio>
+          <div class="music-controls"><button id="musicPrevious" class="secondary">⏮ Previous</button><button id="musicPlayPause">▶ Play</button><button id="musicNext" class="secondary">Next ⏭</button></div>
+          <p id="musicStatus" class="muted tiny" aria-live="polite">Your music stays on this device and is not uploaded to GitHub.</p>
+        </div>
+        <form id="musicUploadForm" class="music-upload">
+          <label class="upload-drop">♫ <strong>Add songs to your library</strong><span class="muted tiny">Choose one or more audio files from your device</span><input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus" multiple required></label>
+          <button>Add selected songs</button>
+        </form>
+        <div class="music-preferences">
+          <label class="toggle-line"><input type="checkbox" id="musicAutoplay"> <span><strong>Try to play my playlist when I open the website</strong><small class="muted">Your browser may block automatic playback until you press Play once.</small></span></label>
+          <label class="toggle-line"><input type="checkbox" id="musicContinue"> <span><strong>Continue to the next song automatically</strong><small class="muted">Play tracks in the order shown below.</small></span></label>
+          <button id="saveMusicSettings" class="secondary">Save music settings</button>
+        </div>
+      </div>
+      <div class="panel section-card"><div class="section-head"><div><h3>My playlist</h3><p class="muted tiny">Reorder songs, edit their labels, download a copy or remove them.</p></div><span class="muted tiny" id="musicCount">0 songs</span></div><div id="musicList" class="stack">No songs added yet.</div></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="panel section-card"><h2>Appearance</h2><p class="muted">Choose how your homepage looks.</p>
+        <div class="choice-row"><button class="choice" data-theme="dark">☾ Dark</button><button class="choice" data-theme="light">☀ Light</button><button class="choice" data-theme="system">▣ System</button></div>
+        <div class="form-grid settings-grid">
+          <label class="wide">Homepage wallpaper<input id="wallpaperFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label>Image display<select id="wallpaperFit"><option value="cover">Cover</option><option value="contain">Contain</option><option value="fill">Fill</option></select></label>
+          <label>Dark overlay <input id="overlayRange" type="range" min="0" max="80" value="25"></label>
+          <div class="wide button-row"><button class="secondary" id="removeWallpaper">Remove wallpaper</button><button id="saveAppearance">Save appearance</button></div>
+        </div>
+      </div>
+      <div class="panel section-card"><h2>Location & privacy</h2><p class="muted">Location is optional. Your browser asks before sharing it.</p><button id="settingsLocation" class="secondary">Request my location</button><button id="clearLocation" class="text-btn">Clear saved location</button>
+        <hr><h3>Data backup</h3><p class="muted">Export a JSON backup or restore one later. Keep backups private because they may contain personal information.</p><div class="button-row"><button id="exportData">Export backup</button><label class="file-button">Import backup<input id="importData" type="file" accept="application/json"></label><button class="danger-btn" id="deleteAll">Delete all local data</button></div>
+      </div>
+    </section>
+
+    <footer>My Internet Home · Personal data stays in this browser unless you export it.</footer>
+  </main>
+  <script src="app.js"></script>
+</body></html>
